@@ -37,6 +37,12 @@ spec:
                   environment: prod
               values:
                 addonChartVersion: 5.45.0
+          - clusters:
+              selector:
+                matchLabels:
+                  environment: msn-prod
+              values:
+                addonChartVersion: 10.20.9  # ArgoCD v3.6.6 - fixes CVE-2024-21652, CVE-2024-21662
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
