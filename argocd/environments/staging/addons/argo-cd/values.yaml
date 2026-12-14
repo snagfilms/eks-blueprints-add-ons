@@ -25,3 +25,21 @@ configs:
   
   rbac:
     scopes: "[groups, email]"
+
+# Staging Argo CD is VPN-only, served through an internal ALB.
+# Overrides the base internet-facing LoadBalancer service.
+server:
+  service:
+    type: ClusterIP
+    annotations: null
+  ingress:
+    enabled: true
+    ingressClassName: alb
+    hostname: argo-aws.staging.viewlift.com
+    annotations:
+      alb.ingress.kubernetes.io/scheme: internal
+      alb.ingress.kubernetes.io/target-type: ip
+      alb.ingress.kubernetes.io/backend-protocol: HTTPS
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:754565959211:certificate/0197aaa2-b80d-4147-862c-1d42bc4fb31d
+      alb.ingress.kubernetes.io/inbound-cidrs: 10.143.0.10/32,10.143.1.10/32,10.160.0.0/16

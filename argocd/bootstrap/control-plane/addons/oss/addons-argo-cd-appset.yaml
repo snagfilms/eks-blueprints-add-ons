@@ -30,7 +30,7 @@ spec:
                 matchLabels:
                   environment: staging
               values:
-                addonChartVersion: 9.4.4  # ArgoCD v3.3.2 (same as argocd-dev on this cluster)
+                addonChartVersion: 10.20.9  # ArgoCD v3.6.6 (live on staging since Dec 10)
           - clusters:
               selector:
                 matchLabels:
